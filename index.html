@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Pathways — Business Plan 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0D1B2A;
+            --navy-mid: #162840;
+            --gold: #C9A84C;
+            --gold-light: #E8CC7A;
+            --cream: #F8F5EF;
+            --white: #FFFFFF;
+            --text: #1A1A2E;
+            --muted: #5A6B7D;
+            --border: #E0D9CE;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(13,27,42,0.96); backdrop-filter: blur(10px);
+            padding: 0 48px; display: flex; align-items: center;
+            justify-content: space-between; height: 64px;
+            border-bottom: 1px solid rgba(201,168,76,0.2);
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+            font-weight: 600; color: var(--white); letter-spacing: 0.12em;
+            text-decoration: none; text-transform: uppercase;
+        }
+        .nav-logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.65); text-decoration: none;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+            text-transform: uppercase; transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .print-btn {
+            background: var(--gold); color: var(--navy); border: none;
+            padding: 8px 22px; font-family: 'Lato', sans-serif;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+        }
+        .print-btn:hover { background: var(--gold-light); }
+
+        /* COVER */
+        #cover {
+            min-height: 100vh; background: var(--navy);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .cover-content { text-align: center; z-index: 2; padding: 0 40px; }
+        .cover-icon { margin: 0 auto 36px; display: block; }
+        .cover-eyebrow {
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.35em;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+        }
+        .cover-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.2rem, 8vw, 6.5rem); font-weight: 300;
+            color: var(--white); letter-spacing: 0.18em;
+            line-height: 1; text-transform: uppercase; margin-bottom: 10px;
+        }
+        .cover-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 300;
+            font-style: italic; color: rgba(255,255,255,0.45); margin-bottom: 40px;
+        }
+        .cover-rule { width: 100px; height: 1px; background: var(--gold); margin: 0 auto 36px; }
+        .cover-plan {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.5vw, 1.6rem); font-weight: 500;
+            color: var(--white); letter-spacing: 0.22em;
+            text-transform: uppercase; margin-bottom: 52px;
+        }
+        .cover-meta { display: flex; gap: 52px; justify-content: center; flex-wrap: wrap; }
+        .cover-meta-item { text-align: center; }
+        .cover-meta-label {
+            font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+        }
+        .cover-meta-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem; color: rgba(255,255,255,0.8);
+        }
+        .mountains {
+            position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+        }
+        .scroll-hint {
+            position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 3;
+        }
+        .scroll-hint span {
+            font-size: 0.58rem; font-weight: 700; letter-spacing: 0.22em;
+            text-transform: uppercase; color: rgba(255,255,255,0.25);
+        }
+        .scroll-line {
+            width: 1px; height: 44px;
+            background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+        /* SECTIONS */
+        .section { padding: 96px 48px; }
+        .section-inner { max-width: 980px; margin: 0 auto; }
+        .bg-cream { background: var(--cream); }
+        .bg-white { background: var(--white); }
+        .bg-navy { background: var(--navy); }
+
+        .sec-tag {
+            font-size: 0.62rem; font-weight: 700; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--gold);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+        }
+        .sec-tag::after { content:''; flex:1; max-width:48px; height:1px; background:var(--gold); }
+        .sec-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem,5vw,3.2rem); font-weight: 400;
+            line-height: 1.1; margin-bottom: 44px; color: var(--navy);
+        }
+        .bg-navy .sec-heading { color: var(--white); }
+
+        p { font-size: 0.92rem; line-height: 1.85; color: var(--muted); margin-bottom: 16px; }
+        .bg-navy p { color: rgba(255,255,255,0.68); }
+        h3 {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.35rem;
+            font-weight: 600; color: var(--navy); margin-bottom: 10px;
+        }
+        .bg-navy h3 { color: var(--white); }
+
+        /* TABLE OF CONTENTS */
+        .toc-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border); margin-top: 48px;
+        }
+        .toc-item {
+            display: flex; align-items: center; gap: 20px;
+            padding: 18px 28px; border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            text-decoration: none; color: var(--text); transition: background .2s;
+        }
+        .toc-item:nth-child(even) { border-right: none; }
+        .toc-item:hover { background: var(--white); }
+        .toc-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem; font-weight: 300; color: var(--gold); min-width: 44px;
+        }
+        .toc-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+        /* EXEC SUMMARY */
+        .pull-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem; font-weight: 300; line-height: 1.8;
+            color: var(--text); border-left: 3px solid var(--gold);
+            padding-left: 28px; margin-bottom: 40px;
+        }
+        .key-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 44px; }
+        .key-fact { background: var(--white); padding: 28px; text-align: center; }
+        .kf-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem; font-weight: 500; color: var(--navy);
+            line-height: 1; margin-bottom: 6px;
+        }
+        .kf-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+        /* TWO/THREE COL */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+        .three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 36px; }
+
+        /* GOALS */
+        .goals { list-style: none; }
+        .goals li { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+        .goals li:last-child { border-bottom: none; }
+        .g-num { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:300; color:var(--gold); min-width:36px; line-height:1.2; }
+        .g-text { font-size: .9rem; color: var(--muted); line-height: 1.8; padding-top: 4px; }
+
+        /* VALUES CARDS (navy bg) */
+        .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+        .val-card { border: 1px solid rgba(201,168,76,0.22); padding: 32px 26px; background: rgba(255,255,255,0.04); }
+        .val-n { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:300; color:var(--gold); opacity:.35; line-height:1; margin-bottom:14px; }
+        .val-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:var(--white); margin-bottom:10px; }
+        .val-desc { font-size:.84rem; color:rgba(255,255,255,.58); line-height:1.7; }
+
+        /* MARKET STATS */
+        .mkt-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin:44px 0; }
+        .mkt-stat { text-align:center; }
+        .mkt-val { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:400; color:var(--navy); line-height:1; margin-bottom:6px; }
+        .mkt-label { font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+        .country-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+        .ctag { background:var(--navy); color:var(--white); font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:7px 14px; }
+
+        /* SERVICE CARDS */
+        .services-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:36px; }
+        .svc-card { border:1px solid var(--border); padding:32px; position:relative; }
+        .svc-card.featured { border:2px solid var(--gold); }
+        .svc-badge { position:absolute; top:-11px; right:20px; background:var(--gold); color:var(--navy); font-size:.58rem; font-weight:900; letter-spacing:.15em; text-transform:uppercase; padding:4px 12px; }
+        .svc-tier { font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+        .svc-name { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:500; color:var(--navy); margin-bottom:12px; }
+        .svc-desc { font-size:.84rem; color:var(--muted); line-height:1.7; margin-bottom:20px; }
+        .svc-features { list-style:none; }
+        .svc-features li { font-size:.82rem; color:var(--muted); padding:5px 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:9px; }
+        .svc-features li::before { content:''; width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+
+        /* PRICING TABLE */
+        table { width:100%; border-collapse:collapse; margin-top:28px; }
+        thead th { background:var(--navy); color:var(--white); font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:14px 22px; text-align:left; }
+        thead th:first-child { color:var(--gold); }
+        tbody td { padding:14px 22px; font-size:.88rem; color:var(--text); border-bottom:1px solid var(--border); }
+        tbody tr:hover td { background:var(--cream); }
+
+        /* NAVY TABLE (financial) */
+        .navy-table thead th { background:rgba(255,255,255,.1); border-bottom:1px solid rgba(201,168,76,.3); }
+        .navy-table tbody td { color:rgba(255,255,255,.8); border-bottom:1px solid rgba(255,255,255,.08); }
+        .navy-table tbody tr:last-child td { font-weight:700; color:var(--gold); border-top:1px solid rgba(201,168,76,.3); border-bottom:none; }
+        .navy-table tbody tr:hover td { background:rgba(255,255,255,.05); }
+
+        /* COMPETITORS */
+        .comp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:28px; }
+        .comp-card { border:1px solid var(--border); padding:26px; }
+        .comp-type { font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+        .comp-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:10px; }
+        .comp-desc { font-size:.82rem; color:var(--muted); line-height:1.65; }
+
+        /* MARKETING CHANNELS */
+        .channels { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:28px; }
+        .ch-card { padding:28px; border-left:3px solid var(--gold); background:var(--cream); }
+        .ch-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:8px; }
+        .ch-desc { font-size:.83rem; color:var(--muted); line-height:1.65; }
+
+        /* FINANCIAL HIGHLIGHTS */
+        .fin-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin:44px 0; }
+        .fin-card { border:1px solid rgba(201,168,76,.2); padding:28px; text-align:center; }
+        .fin-val { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:400; color:var(--gold); margin-bottom:6px; }
+        .fin-label { font-size:.66rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.45); }
+
+        /* MANAGEMENT */
+        .mgmt-card { display:grid; grid-template-columns:180px 1fr; gap:44px; padding:44px; border:1px solid var(--border); }
+        .mgmt-avatar { width:140px; height:140px; background:var(--navy); display:flex; align-items:center; justify-content:center; }
+        .mgmt-initials { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; color:var(--gold); }
+        .mgmt-name { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:500; color:var(--navy); margin-bottom:4px; }
+        .mgmt-role { font-size:.68rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+
+        /* ETHICS */
+        .ethics-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+        .eth-card { padding:28px; background:var(--cream); border-top:3px solid var(--gold); }
+        .eth-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:var(--navy); margin-bottom:10px; }
+        .eth-desc { font-size:.83rem; color:var(--muted); line-height:1.7; }
+
+        /* SOCIAL RESPONSIBILITY LIST */
+        .resp-list { list-style:none; margin-top:28px; }
+        .resp-list li { display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); align-items:flex-start; font-size:.9rem; color:var(--muted); line-height:1.7; }
+        .resp-list li:last-child { border-bottom:none; }
+        .arrow { color:var(--gold); font-size:1.1rem; flex-shrink:0; margin-top:1px; }
+
+        /* INFO BOX */
+        .info-box { padding:24px 28px; background:var(--white); border-left:3px solid var(--gold); margin-top:28px; }
+        .info-box h3 { margin-bottom:6px; }
+        .info-box p { margin:0; }
+
+        /* FOOTER */
+        footer { background:var(--navy); padding:56px 48px; text-align:center; border-top:1px solid rgba(201,168,76,.2); }
+        .ft-logo { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:300; color:var(--white); letter-spacing:.22em; text-transform:uppercase; margin-bottom:6px; }
+        .ft-tag { font-size:.7rem; color:rgba(255,255,255,.35); letter-spacing:.1em; margin-bottom:28px; }
+        .ft-rule { width:50px; height:1px; background:var(--gold); margin:0 auto 28px; }
+        .ft-meta { font-size:.68rem; color:rgba(255,255,255,.28); letter-spacing:.05em; }
+
+        /* PRINT */
+        @media print {
+            nav, .print-btn, .scroll-hint { display:none !important; }
+            .section { padding:52px 40px; }
+            #cover { min-height:100vh; page-break-after:always; }
+            .key-facts, .services-grid, .comp-grid { break-inside:avoid; }
+            body { font-size:12px; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width:768px) {
+            nav { padding:0 20px; }
+            .nav-links { display:none; }
+            .section { padding:60px 20px; }
+            .toc-grid, .key-facts, .two-col, .three-col, .values-grid,
+            .services-grid, .mkt-stats, .comp-grid, .channels,
+            .fin-grid, .ethics-grid { grid-template-columns:1fr; }
+            .mgmt-card { grid-template-columns:1fr; }
+            .toc-item { border-right:none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#cover" class="nav-logo">Alpine <span>Pathways</span></a>
+    <ul class="nav-links">
+        <li><a href="#exec">Summary</a></li>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#marketing">Marketing</a></li>
+        <li><a href="#financial">Financial</a></li>
+    </ul>
+    <button class="print-btn" onclick="window.print()">Print Plan</button>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+    <div class="cover-content">
+        <svg class="cover-icon" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="30,6 54,50 6,50" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+            <polygon points="18,28 34,50 2,50" stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.38"/>
+        </svg>
+        <div class="cover-eyebrow">Confidential Business Plan</div>
+        <div class="cover-title">Alpine Pathways</div>
+        <div class="cover-sub">European Alpine Ski Recruitment Agency</div>
+        <div class="cover-rule"></div>
+        <div class="cover-plan">Business Plan &mdash; Spring 2026</div>
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Founder</div>
+                <div class="cover-meta-val">Lucas Pons</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Legal Structure</div>
+                <div class="cover-meta-val">Single-Member LLC</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Starting Capital</div>
+                <div class="cover-meta-val">$500,000</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Date Prepared</div>
+                <div class="cover-meta-val">Spring 2026</div>
+            </div>
+        </div>
+    </div>
+    <svg class="mountains" viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <polygon points="0,200 180,58 320,128 480,18 640,98 800,28 960,108 1120,48 1280,88 1440,38 1440,200" fill="#0A1421"/>
+        <polygon points="0,200 240,98 400,158 600,68 760,138 920,78 1080,128 1240,88 1440,108 1440,200" fill="#070f18" opacity="0.65"/>
+    </svg>
+    <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section id="toc" class="section bg-cream">
+    <div class="section-inner">
+        <div class="sec-tag">Contents</div>
+        <h2 class="sec-heading">Table of Contents</h2>
+        <div class="toc-grid">
+            <a href="#exec" class="toc-item"><span class="toc-num">01</span><span class="toc-name">Executive Summary</span></a>
+            <a href="#company" class="toc-item"><span class="toc-num">02</span><span class="toc-name">Company Overview</span></a>
+            <a href="#mission" class="toc-item"><span class="toc-num">03</span><span class="toc-name">Mission, Vision &amp; Values</span></a>
+            <a href="#market" class="toc-item"><span class="toc-num">04</span><span class="toc-name">Target Market</span></a>
+            <a href="#services" class="toc-item"><span class="toc-num">05</span><span class="toc-name">Services &amp; Pricing</span></a>
+            <a href="#competition" class="toc-item"><span class="toc-num">06</span><span class="toc-name">Competitive Analysis</span></a>
+            <a href="#marketing" class="toc-item"><span class="toc-num">07</span><span class="toc-name">Marketing Strategy</span></a>
+            <a href="#financial" class="toc-item"><span class="toc-num">08</span><span class="toc-name">Financial Plan</span></a>
+            <a href="#operations" class="toc-item"><span class="toc-num">09</span><span class="toc-name">Management &amp; Operations</span></a>
+            <a href="#ethics" class="toc-item"><span class="toc-num">10</span><span class="toc-name">Ethics &amp; Social Responsibility</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="exec" class="section bg-white">
+    <div class="section-inner">
+        <div class="sec-tag">01</div>
+        <h2 class="sec-heading">Executive Summary</h2>
+        <div class="pull-quote">Alpine Pathways is a specialized recruitment and consulting agency dedicated to helping elite European alpine ski racers pursue collegiate skiing careers in the United States — bridging the gap between international ski racing systems and U.S. collegiate athletics through expert guidance, strategic recruiting support, and direct NCAA program connections.</div>
+        <p>Founded by Lucas Pons — a European-born NCAA-competing skier with firsthand experience navigating both systems — Alpine Pathways operates as a single-member LLC providing services across athlete evaluation, NCAA eligibility consulting, coach outreach, application guidance, and transition support. The business operates primarily online, with in-person presence at NCAA ski carnivals and European race events.</p>
+        <p>With $500,000 in starting capital and a lean bootstrap marketing approach focused on high-trust channels, Alpine Pathways is positioned to become the leading niche recruitment agency in a market currently served only by generalist competitors without alpine-specific expertise.</p>
+        <div class="key-facts">
+            <div class="key-fact"><div class="kf-val">$500K</div><div class="kf-label">Starting Capital</div></div>
+            <div class="key-fact"><div class="kf-val">16 – 21</div><div class="kf-label">Target Athlete Age Range</div></div>
+            <div class="key-fact"><div class="kf-val">5+</div><div class="kf-label">Primary European Markets</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPANY OVERVIEW -->
+<section id="company" class="section bg-cream">
+    <div class="section-inner">
+        <div class="sec-tag">02</div>
+        <h2 class="sec-heading">Company Overview</h2>
+        <div class="two-col" style="margin-bottom:52px">
+            <div>
+                <h3>What We Do</h3>
+                <p>Alpine Pathways is a specialized recruitment and consulting agency designed to help European alpine ski racers pursue collegiate alpine skiing careers in the United States. The business provides guidance on NCAA eligibility, academic admissions, athletic recruiting, and direct connections with U.S. collegiate ski programs.</p>
+                <p>Services include athlete evaluation, recruitment strategy, coach outreach, event exposure at collegiate ski carnivals, and full support throughout the admissions and transition process.</p>
+            </div>
+            <div>
+                <h3>Where We Operate</h3>
+                <p>The business is primarily <strong>online</strong>, with in-person operations at NCAA alpine ski carnivals, training venues, and selected European race locations. The agency operates internationally while maintaining a base in the United States.</p>
+                <p>This hybrid model allows Alpine Pathways to serve athletes across Europe while maintaining the direct relationships with U.S. collegiate programs that are critical to placement success and credibility.</p>
+            </div>
+        </div>
+        <h3>Strategic Goals &amp; Milestones</h3>
+        <ul class="goals">
+            <li><span class="g-num">01</span><span class="g-text">Establish formal relationships with multiple NCAA Division I and Division III alpine ski programs, including schools competing in the Maconnell Division.</span></li>
+            <li><span class="g-num">02</span><span class="g-text">Successfully place the first group of European athletes into U.S. collegiate ski programs within the first two years of operation.</span></li>
+            <li><span class="g-num">03</span><span class="g-text">Build a strong brand presence in Europe through partnerships with ski clubs, academies, and race organizations.</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- MISSION VISION VALUES -->
+<section id="mission" class="section bg-navy">
+    <div class="section-inner">
+        <div class="sec-tag">03</div>
+        <h2 class="sec-heading">Mission, Vision &amp; Values</h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;color:rgba(255,255,255,.88);line-height:1.8;border-left:3px solid #C9A84C;padding-left:26px;margin-bottom:28px;">Alpine Pathways' mission is to help talented European alpine ski racers pursue competitive collegiate skiing careers in the United States while advancing their academic and personal development. The company exists to bridge the gap between European ski racing systems and U.S. collegiate athletics.</p>
+        <p style="margin-bottom:44px;"><strong style="color:rgba(255,255,255,.9);">Vision:</strong> To become the leading recruitment agency for European alpine skiers seeking collegiate opportunities in the United States — recognized as a trusted partner by athletes, families, and NCAA ski programs for developing well-rounded student-athletes who graduate prepared for life beyond skiing.</p>
+        <div class="values-grid">
+            <div class="val-card">
+                <div class="val-n">01</div>
+                <div class="val-title">Integrity &amp; Transparency</div>
+                <div class="val-desc">Honest communication with athletes, families, and college coaches regarding abilities, expectations, and opportunities. No false promises — only realistic guidance grounded in experience.</div>
+            </div>
+            <div class="val-card">
+                <div class="val-n">02</div>
+                <div class="val-title">Fair Representation</div>
+                <div class="val-desc">Athletes are evaluated and represented based solely on merit and performance, not promises of guaranteed placements. Every athlete receives an honest and thorough assessment.</div>
+            </div>
+            <div class="val-card">
+                <div class="val-n">03</div>
+                <div class="val-title">Athlete-Centered Decisions</div>
+                <div class="val-desc">The long-term academic, athletic, and personal well-being of each athlete drives every decision. Every athlete is treated as an individual, with emphasis on success both on and off the slopes.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TARGET MARKET -->
+<section id="market" class="section bg-white">
+    <div class="section-inner">
+        <div class="sec-tag">04</div>
+        <h2 class="sec-heading">Target Market</h2>
+        <p>The target market consists of competitive European alpine ski racers, primarily ages 16–21, who want to continue competing at a high level while pursuing higher education in the United States. This includes athletes and their families who are seeking structured, expert-guided academic and athletic pathways.</p>
+        <div class="mkt-stats">
+            <div class="mkt-stat"><div class="mkt-val">16–21</div><div class="mkt-label">Target Age Range</div></div>
+            <div class="mkt-stat"><div class="mkt-val">5+</div><div class="mkt-label">Primary Nations</div></div>
+            <div class="mkt-stat"><div class="mkt-val">D1 &amp; D3</div><div class="mkt-label">NCAA Divisions</div></div>
+            <div class="mkt-stat"><div class="mkt-val">2 yr</div><div class="mkt-label">First Placement Goal</div></div>
+        </div>
+        <h3>Primary Countries</h3>
+        <div class="country-tags">
+            <span class="ctag">Italy</span>
+            <span class="ctag">Austria</span>
+            <span class="ctag">Spain</span>
+            <span class="ctag">Norway</span>
+            <span class="ctag">Switzerland</span>
+        </div>
+        <div class="two-col" style="margin-top:44px">
+            <div>
+                <h3>2-Year Customer Outlook</h3>
+                <p>Athletes will seek clear pathways to combine competitive skiing with higher education without delaying their studies. Families need honest, expert guidance through the NCAA eligibility and admissions process.</p>
+            </div>
+            <div>
+                <h3>5-Year Customer Outlook</h3>
+                <p>Athletes will prioritize long-term career preparation, academic quality, and sustained athletic involvement at a competitive collegiate level — with emphasis on post-ski professional readiness alongside athletic achievement.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES & PRICING -->
+<section id="services" class="section bg-cream">
+    <div class="section-inner">
+        <div class="sec-tag">05</div>
+        <h2 class="sec-heading">Services &amp; Pricing</h2>
+        <p>Alpine Pathways offers tiered service packages tailored to each athlete's stage and needs — from initial exploration to full placement support and post-commitment transition assistance.</p>
+        <div class="services-grid">
+            <div class="svc-card">
+                <div class="svc-tier">Tier 1</div>
+                <div class="svc-name">Foundations Package</div>
+                <div class="svc-desc">For athletes beginning to explore U.S. collegiate skiing. Provides clarity, direction, and an honest initial assessment.</div>
+                <ul class="svc-features">
+                    <li>Initial athlete evaluation &amp; profile review</li>
+                    <li>NCAA eligibility overview &amp; requirements</li>
+                    <li>U.S. college landscape overview</li>
+                    <li>Initial consultation (2 sessions)</li>
+                    <li>Email support (30 days)</li>
+                </ul>
+            </div>
+            <div class="svc-card featured">
+                <div class="svc-badge">Most Popular</div>
+                <div class="svc-tier">Tier 2</div>
+                <div class="svc-name">Full Recruitment Package</div>
+                <div class="svc-desc">Comprehensive support from first contact to college commitment. The complete Alpine Pathways experience.</div>
+                <ul class="svc-features">
+                    <li>Everything in Foundations</li>
+                    <li>School matching &amp; program shortlisting</li>
+                    <li>Direct coach outreach &amp; communication</li>
+                    <li>Application &amp; admissions guidance</li>
+                    <li>Video highlight reel consultation</li>
+                    <li>NCAA carnival exposure coordination</li>
+                    <li>Support through commitment</li>
+                </ul>
+            </div>
+            <div class="svc-card">
+                <div class="svc-tier">Tier 3</div>
+                <div class="svc-name">Transition Support</div>
+                <div class="svc-desc">For committed athletes navigating the transition to collegiate life and athletics in the U.S.</div>
+                <ul class="svc-features">
+                    <li>Pre-arrival academic planning</li>
+                    <li>Cultural &amp; academic transition support</li>
+                    <li>NCAA compliance guidance</li>
+                    <li>Coach &amp; team communication support</li>
+                    <li>Priority advisory access (1 semester)</li>
+                </ul>
+            </div>
+            <div class="svc-card">
+                <div class="svc-tier">Add-On</div>
+                <div class="svc-name">Returning Client Support</div>
+                <div class="svc-desc">For athletes seeking transfer opportunities or continued advising. Discounted rates and priority access for existing clients.</div>
+                <ul class="svc-features">
+                    <li>Transfer opportunity evaluation</li>
+                    <li>Priority communication access</li>
+                    <li>Ongoing academic &amp; athletic advising</li>
+                    <li>Discounted rates from prior packages</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 style="margin-top:52px;margin-bottom:8px;">Discount Policy</h3>
+        <table>
+            <thead>
+                <tr><th>Discount Type</th><th>Eligibility</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Early Sign-Up</td><td>Enroll 60+ days before season start</td><td>Reduced package rate</td></tr>
+                <tr><td>Referral</td><td>Existing clients who refer new athletes</td><td>Applied to next renewal or add-on</td></tr>
+                <tr><td>Partner Academy / Club</td><td>Athletes from affiliated European clubs</td><td>Requires formal partnership agreement</td></tr>
+                <tr><td>Group Enrollment</td><td>2+ athletes from the same program</td><td>Minimum 2 athletes from same club</td></tr>
+                <tr><td>Returning Client</td><td>Previously placed athletes</td><td>Priority access + discounted rates</td></tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <h3>Payment Terms</h3>
+            <p>All payments required upfront or via structured payment plans. Alpine Pathways accepts <strong>credit and debit cards only</strong>. Cash and checks are not accepted. No charge accounts or net-30 terms are offered — this policy protects the business from financial risk and ensures client commitment.</p>
+        </div>
+    </div>
+</section>
+
+<!-- COMPETITIVE ANALYSIS -->
+<section id="competition" class="section bg-white">
+    <div class="section-inner">
+        <div class="sec-tag">06</div>
+        <h2 class="sec-heading">Competitive Analysis</h2>
+        <p>The collegiate ski recruitment landscape is fragmented and dominated by generalist competitors. Alpine Pathways occupies a unique, largely uncontested niche built on sport-specific expertise and direct institutional relationships.</p>
+        <div class="comp-grid">
+            <div class="comp-card">
+                <div class="comp-type">Competitor Type 1</div>
+                <div class="comp-name">General Athletic Recruiting Agencies</div>
+                <div class="comp-desc">Place international athletes across multiple sports. Lack the alpine ski knowledge and NCAA coach relationships required for effective European-to-U.S. placement at a high level.</div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-type">Competitor Type 2</div>
+                <div class="comp-name">Independent Winter-Sport Consultants</div>
+                <div class="comp-desc">Small independent operators assisting winter-sport athletes. Often lack formal structure, scalability, and direct relationships with NCAA ski programs.</div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-type">Competitor Type 3</div>
+                <div class="comp-name">University Admissions Consultants</div>
+                <div class="comp-desc">Focus on academic admissions with athletics secondary. No sport-specific knowledge or established coach relationships to support high-level alpine ski recruitment.</div>
+            </div>
+        </div>
+        <div class="two-col" style="margin-top:40px">
+            <div style="padding:26px;border:1px solid var(--border);background:var(--cream)">
+                <div style="font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">The Alpine Pathways Advantage</div>
+                <p style="margin:0">Firsthand NCAA collegiate skiing experience, native fluency in Spanish and Italian, exclusive alpine ski focus, and established U.S. collegiate program relationships create a credibility gap that generalist competitors cannot close.</p>
+            </div>
+            <div style="padding:26px;border:1px solid var(--border);background:var(--cream)">
+                <div style="font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Innovation Pipeline</div>
+                <p style="margin:0">A proprietary structured evaluation system combining race results, video analysis, and academic profiles will improve athlete-program matching, placement success rates, and long-term coach trust.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MARKETING -->
+<section id="marketing" class="section bg-cream">
+    <div class="section-inner">
+        <div class="sec-tag">07</div>
+        <h2 class="sec-heading">Marketing Strategy</h2>
+        <div class="two-col" style="margin-bottom:44px">
+            <div>
+                <h3>Purpose</h3>
+                <p>Connect talented European alpine skiers with opportunities to compete and study at U.S. universities. Marketing educates athletes and families about the U.S. college skiing system and demonstrates how Alpine Pathways simplifies the recruiting and application process.</p>
+            </div>
+            <div>
+                <h3>Brand Identity</h3>
+                <p>Alpine Pathways aims to be seen as a trusted advisor for international ski athletes who want to study and compete in the United States. The brand is built around experience, mentorship, and helping athletes reach both academic and athletic goals.</p>
+            </div>
+        </div>
+        <h3 style="margin-bottom:20px">Marketing Channels</h3>
+        <div class="channels">
+            <div class="ch-card">
+                <div class="ch-title">Social Media</div>
+                <div class="ch-desc">Instagram and TikTok for athlete success stories, college skiing content, and educational guides about the U.S. collegiate skiing pathway. Primary channel for the 16–21 demographic.</div>
+            </div>
+            <div class="ch-card">
+                <div class="ch-title">Club &amp; Academy Partnerships</div>
+                <div class="ch-desc">Direct partnerships with European ski clubs, race academies, and coaches create a trusted referral pipeline and access to high-level athletes before they seek help independently.</div>
+            </div>
+            <div class="ch-card">
+                <div class="ch-title">Webinars &amp; Online Guides</div>
+                <div class="ch-desc">Informational webinars and downloadable guides explaining the U.S. collegiate skiing pathway. Builds authority, educates families, and generates qualified leads from motivated athletes.</div>
+            </div>
+        </div>
+        <div style="margin-top:40px;padding:32px;background:var(--white);border:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:36px">
+            <div>
+                <h3>Annual Marketing Budget</h3>
+                <p style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:var(--navy);margin:6px 0">$1,500 – $3,000</p>
+                <p>Bootstrap-focused budget allocated to digital marketing, social media, and direct outreach to European ski clubs. Low overhead enables high ROI on relationship-driven channels.</p>
+            </div>
+            <div>
+                <h3>Niche Position</h3>
+                <p>Alpine Pathways focuses exclusively on alpine ski racers transitioning from international racing to U.S. collegiate programs — a niche no general recruiting service can match with comparable expertise or credibility.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINANCIAL -->
+<section id="financial" class="section bg-navy">
+    <div class="section-inner">
+        <div class="sec-tag">08</div>
+        <h2 class="sec-heading">Financial Plan</h2>
+        <div class="fin-grid">
+            <div class="fin-card"><div class="fin-val">$500,000</div><div class="fin-label">Starting Capital</div></div>
+            <div class="fin-card"><div class="fin-val">$1,500–$3K</div><div class="fin-label">Annual Marketing Budget</div></div>
+            <div class="fin-card"><div class="fin-val">Upfront</div><div class="fin-label">Payment Policy</div></div>
+        </div>
+        <h3 style="margin-bottom:20px">Top 5 Projected Startup Expenses</h3>
+        <table class="navy-table">
+            <thead>
+                <tr><th>#</th><th>Expense Category</th><th>Description</th><th>Priority</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Travel Expenses</td><td>NCAA ski carnivals, European competitions, training venues</td><td>Critical</td></tr>
+                <tr><td>2</td><td>Marketing &amp; Brand Development</td><td>Website, brand identity, social media, content creation</td><td>High</td></tr>
+                <tr><td>3</td><td>Technology &amp; Digital Platforms</td><td>Athlete database, CRM, website, communication tools</td><td>High</td></tr>
+                <tr><td>4</td><td>Legal &amp; Compliance</td><td>LLC formation, NCAA regulation review, client contracts</td><td>High</td></tr>
+                <tr><td>5</td><td>Administrative &amp; Operations</td><td>QuickBooks, insurance, communications, office expenses</td><td>Medium</td></tr>
+            </tbody>
+        </table>
+        <div class="two-col" style="margin-top:44px">
+            <div>
+                <h3>Accounting &amp; Financial Management</h3>
+                <p>Initially, the founder will manage basic accounting using QuickBooks. As the business grows, a professional accountant will be engaged for financial reporting, taxes, and long-term planning — a phased approach that minimizes overhead during startup.</p>
+            </div>
+            <div>
+                <h3>Most Valuable Business Assets</h3>
+                <p>As a service-based business with no physical inventory, the highest-value assets are relationships and networks — direct connections with collegiate coaches, ski programs, and international athletes. These are the foundation of credibility and the primary driver of placement success.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MANAGEMENT & OPERATIONS -->
+<section id="operations" class="section bg-white">
+    <div class="section-inner">
+        <div class="sec-tag">09</div>
+        <h2 class="sec-heading">Management &amp; Operations</h2>
+        <div class="mgmt-card">
+            <div>
+                <div class="mgmt-avatar"><div class="mgmt-initials">LP</div></div>
+            </div>
+            <div>
+                <div class="mgmt-name">Lucas Pons</div>
+                <div class="mgmt-role">Founder &amp; Chief Executive Officer (CEO)</div>
+                <p>Lucas Pons brings a unique combination of lived experience at the intersection of European alpine ski racing and U.S. collegiate athletics. As a European skier who competed at a high level in the United States, he has firsthand knowledge of the challenges international athletes face balancing competitive skiing with higher education.</p>
+                <p>Lucas completed his Grade 12 year at a high-performance ski academy in Canada — gaining early exposure to the North American academic and athletic structure before joining Vermont State University. He is fluent in Spanish and Italian, enabling direct communication with athletes and families across key European markets.</p>
+                <p>This personal experience, combined with direct relationships with U.S. collegiate ski coaches and programs, forms the credibility core of Alpine Pathways and cannot be replicated by generalist competitors.</p>
+            </div>
+        </div>
+        <div class="two-col" style="margin-top:40px">
+            <div style="padding:26px;border:1px solid var(--border)">
+                <h3>Legal Structure</h3>
+                <p>Alpine Pathways operates as a single-member LLC. This structure provides flexibility, limited liability protection, and the ability to scale as the business grows — an appropriate structure for a founder-operated professional services firm.</p>
+            </div>
+            <div style="padding:26px;border:1px solid var(--border)">
+                <h3>Growth &amp; Hiring Plan</h3>
+                <p>All operations and ethical oversight are managed directly by the founder during startup. As the client base scales, a compliance or operations manager will be hired to maintain consistent service standards across a growing portfolio of athletes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ETHICS & SOCIAL RESPONSIBILITY -->
+<section id="ethics" class="section bg-cream">
+    <div class="section-inner">
+        <div class="sec-tag">10</div>
+        <h2 class="sec-heading">Ethics &amp; Social Responsibility</h2>
+        <p style="margin-bottom:36px">Alpine Pathways is built on a foundation of ethical practice. The founder personally enforces these principles from day one, with formal compliance infrastructure planned as the company scales.</p>
+        <div class="ethics-grid">
+            <div class="eth-card">
+                <div class="eth-title">Integrity &amp; Transparency</div>
+                <div class="eth-desc">Honest communication with athletes, families, and coaches at all times. No overpromising — only honest, realistic assessments of ability, opportunity, and fit.</div>
+            </div>
+            <div class="eth-card">
+                <div class="eth-title">Fair Representation</div>
+                <div class="eth-desc">Athletes are placed based on merit and performance alone. Business incentives never override the athlete's best interests. No guaranteed placement promises.</div>
+            </div>
+            <div class="eth-card">
+                <div class="eth-title">Athlete-Centered Decisions</div>
+                <div class="eth-desc">Every decision is made with the athlete's long-term academic, athletic, and personal well-being as the primary consideration — not short-term business gain.</div>
+            </div>
+        </div>
+        <h3 style="margin-top:52px;margin-bottom:16px">Social Responsibility Commitments</h3>
+        <ul class="resp-list">
+            <li><span class="arrow">→</span><span>Providing affordable consulting options for athletes from lower-income backgrounds, ensuring financial barriers do not prevent talented athletes from accessing the U.S. collegiate system.</span></li>
+            <li><span class="arrow">→</span><span>Educating families about realistic collegiate pathways and NCAA regulations so they can make informed decisions without being misled by inflated expectations.</span></li>
+            <li><span class="arrow">→</span><span>Promoting academic achievement alongside athletic performance — reinforcing that education is equally important to long-term success and is not a secondary priority.</span></li>
+            <li><span class="arrow">→</span><span>Encouraging athletes to plan for careers beyond competitive skiing, using the university experience as a platform for professional development and long-term personal growth.</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ft-logo">Alpine Pathways</div>
+    <div class="ft-tag">European Alpine Ski Recruitment Agency</div>
+    <div class="ft-rule"></div>
+    <div class="ft-meta">Confidential Business Plan &nbsp;&mdash;&nbsp; Spring 2026 &nbsp;&mdash;&nbsp; Prepared by Lucas Pons &nbsp;&mdash;&nbsp; Alpine Pathways LLC</div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const el = document.querySelector(a.getAttribute('href'));
+            if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' });
+        });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        sections.forEach(s => { if (scrollY >= s.offsetTop - 100) cur = s.id; });
+        links.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+        });
+    });
+</script>
+</body>
+</html>
